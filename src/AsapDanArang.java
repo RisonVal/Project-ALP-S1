@@ -632,6 +632,7 @@ public class AsapDanArang extends JPanel implements java.awt.event.ActionListene
     static String charName(String k) {
         switch (k) {
             case "raka": return "Raka";
+            case "raka_pemadam": return "Raka";
             case "sari": return "Bu Sari";
             case "joko": return "Pak Joko";
             case "ani": return "Bu Ani";
@@ -645,6 +646,7 @@ public class AsapDanArang extends JPanel implements java.awt.event.ActionListene
     static Color charColor(String k) {
         switch (k) {
             case "raka": return new Color(60, 120, 200);
+            case "raka_pemadam": return new Color(60, 120, 200);
             case "sari": return new Color(200, 90, 120);
             case "joko": return new Color(140, 110, 60);
             case "ani": return new Color(150, 90, 180);
@@ -795,74 +797,91 @@ public class AsapDanArang extends JPanel implements java.awt.event.ActionListene
         S("haryo", "Saya tidak akan duduk di kantor. Siapkan perlengkapan, saya ikut ke lapangan.");
         S("dewi", "Tapi, Pak, itu berbahaya...");
         S("haryo", "Rakyat saya sedang menghirup asap dan takut kehilangan rumah. Pemimpin harus ada di sana, bukan hanya memberi perintah.");
+        
+        set("scene_stage3-4", "-", "raka");
+        S("-", "Di tempat Raka, Raka sedang menonton berita tentang kebakaran hutan, dan ia sadar bahwa hanya sedikit petugas damkar yang berada di TKP.");
+        S("raka", "Tunggu, kenapa hanya sedikit yang membantu? Bukannya mereka memiliki personel yang lebih bany-");
+        S("Televisi", "Diduga karena kapasitas personel Dinas Damkar Daerah yang sangat terbatas dan skala kebakarannya yang masif, di sini mereka sangat kewalahan.");
+        S("raka", "Ah sudah! Aku muak di rumah terus sambil menonton berita seperti ini, saat aku beraksi!");
+        
         set("scene_stage-5", "haryo", "dewi");
-        S("", "Pak Bupati tiba di lokasi. Hutan terbakar, langit oranye, dan api raksasa menjulang di depan mereka.");
+        S("", "Akhirnya, Pak Bupati tiba di lokasi. Hutan terbakar, langit oranye, dan api raksasa menjulang di depan mereka.");
         S("haryo", "Itu... api sebesar itu?");
         S("dewi", "Kita punya waktu dua menit sebelum api melompati sekat bakar, Pak!");
         S("haryo", "Kalau begitu kita padamkan sekarang. Berikan APAR itu pada sa-");
-
-        // TODO change ts
-
-        S("", "[A/D gerak, W atau SPASI lompat, tahan klik kiri / J untuk menyemprot ke arah mouse. Habiskan darah api sebelum 2 menit habis!]");
+        set("scene_stage-5", "raka", "haryo");
+        S("raka", "Hey! Biarkan saja yang memadam api nya!");
+        S("", "Raka segera mengambil perlengkapan di truk damkar dan pergi ke tengah hutan.");
+        S("haryo", "Hey, bocah! Jangan tidak sembrono!");
+        set("scene_stage4-1", "raka_pemadam", "-");
+        S("", "Raka tiba di tengah hutan dan bertemu monster api.");
+        S("raka", "Bersiaplah kau!");
+        S("", "[A/D gerak, W atau SPASI lompat, tahan klik kiri / J untuk menyemprot APAR. Arah tembakan mengikuti arah mouse. Habiskan darah api sebelum 2 menit habis!]");
         done(9);
 
-        set("scene_stage-4", "haryo", "dewi");
-        S("", "Api raksasa mengecil, mendesis, lalu padam. Para petugas bersorak.");
-        S("dewi", "Berhasil, Pak! Titik api utama padam!");
-        S("haryo", "Ini hasil kerja kalian semua. Saya hanya ikut di barisan.");
-        set("scene_stage-4", "haryo", "warga");
-        S("", "Pak Bupati kembali ke kendaraan dinas. Di sepanjang jalan, warga berbaris menyambut.");
-        S("warga", "Terima kasih, Pak Bupati! Bapak benar-benar turun ke lapangan!");
-        S("warga", "Hidup petugas pemadam! Hidup Pak Bupati!");
-        S("haryo", "Terima kasih, Bapak Ibu. Tapi tugas belum selesai. Kita harus menjaga hutan ini bersama-sama.");
-        S("haryo", "Sebagian besar kebakaran hutan berawal dari kelalaian manusia. Jangan buang puntung, jangan membuka lahan dengan membakar.");
-        S("", "Pak Bupati pulang dengan lelah, tetapi hatinya hangat oleh terima kasih rakyatnya. Namun di tempat lain, api lain sedang menyala...");
+        set("scene_stage4-1", "raka_pemadam", "haryo");
+        S("", "Monster api mengecil, mendesis, lalu padam.");
+        S("raka_pemadam", "Berhasil! Aku menang!");
+        S("haryo", "Bocah! Apa yang kau lakukan?!");
+        S("haryo", "Apakah kau tahu kalau berlari ke dalam hutan dengan pengalaman yang minin itu sangat berbahaya?!");
+        S("haryo", "Kau hampir bunuh diri, kau tahu?!");
+        S("raka_pemadam", "Pak bupati?! Maafkan aku, pak! Tapi aku berhasil memadam api nya...");
+        S("haryo", "Ya, saya tahu itu. Saya tak menyangka kau berhasil mengalahkan monster api itu.");
+        S("haryo", "Sebaiknya kau harus memadam api di sekit-");
+        S("haryo", "Tunggu, apakah itu...?");
+        S("raka_pemadam", "Hah, kenapa pak?");
+        S("", "Raka memutar badannya lalu melihat...");
         done(10);
 
-        set("scene_stage4-1", "haryo", "dewi");
-        S("", "Api raksasa mengamuk. Pak Bupati tumbang di tengah kobaran. Kebakaran besar meluas ke arah pemukiman.");
-        S("dewi", "Pak Bupati! Mundur! Evakuasi!");
-        S("haryo", "Maafkan saya... saya terlalu lambat...");
+        set("scene_stage4-1", "raka_pemadam", "haryo");
+        S("", "Monster api mengamuk. Raka tumbang di tengah kobaran. Kebakaran besar meluas ke arah pemukiman.");
+        S("haryo", "Bocah! Mundur! Evakuasi!");
+        S("raka_pemadam", "Maafkan saya... saya terlalu lambat...");
         S("", "Kabut asap menyelimuti seluruh wilayah kabupaten.");
-        S("haryo", "Aku tidak boleh menyerah. Aku harus bangkit dan mencoba lagi.");
+        S("raka_pemadam", "Aku tidak boleh menyerah. Aku harus bangkit dan mencoba lagi.");
         done(11);
 
         // ---------------- STAGE 5 ----------------
-        set("scene_stage1-5", "raka", "-");
-        S("", "Kebakaran itu merembet sampai ke desa tempat Raka tinggal. Kabut asap menutupi langit dan warga mulai mengungsi.");
-        S("raka", "Asapnya tebal sekali... Apinya sudah sampai di batas desa!");
-        set("scene_stage1-5", "raka", "dewi");
-        S("", "Di pos damkar, Komandan Dewi mengumumkan bahwa pemadam kekurangan tenaga.");
-        S("dewi", "Kami butuh relawan! Siapa pun yang siap dan mau dilatih, bergabung sekarang!");
-        S("raka", "Saya ikut, Komandan! Saya sudah dua kali menghadapi api kecil. Kali ini saya ingin berguna lebih.");
-        S("dewi", "Kamu yakin? Ini bukan api rumput lagi.");
-        S("raka", "Saya yakin. Ini rumah saya. Saya tidak akan diam.");
-        S("dewi", "Baik. Pakai helm, ambil APAB. Selang ini bertekanan tinggi, jadi kamu akan terdorong ke belakang saat menyemprot.");
-        S("dewi", "APAB harus kamu dorong atau tarik sampai dekat api. Dan ingat: APAB juga bisa jadi perisai terhadap tembakan api.");
-        S("raka", "Siap, Komandan!");
+        set("scene_stage4-1", "raka_pemadam", "haryo");
+        S("", "Raka berhasil mengalahkan monster api, tetapi Raka dan Pak Bupati melihat sesuatu yang lebih mengerikan.");
+        S("raka_pemadam", "P-Pak...");
+        S("haryo", "Bocah, lari! Kau tidak bisa melawan monster api sebesar itu!");
+        S("raka_pemadam", "Saya tidak akan menyerah!.");
+        S("haryo", "Hey, bocah! Apakah kau yakin dengan apa yang kau katakan?!");
+        S("raka_pemadam", "Aku tidak akan melarikan diri!");
+        S("haryo", "Jangan bertindak sembron- *uhuk* *uhuk* ");
+        S("haryo", "Dada saya...");
+        S("", "Pak Bupati jatuh ke tanah, tak berdaya.");
+        S("raka_pemadam", "Pak Bupati!");
+        S("", "Helikopter melintas di atas Raka dan tiba-tiba menjatuhkan APAB.");
+        S("raka_pemadam", "APAB! Aku harus menggunakan ini!");
         S("", "[E dekat APAB = pegang/lepas. A/D mendorong atau menarik. Tahan klik kiri / J untuk menyemprot ke arah mouse. Padamkan dinding api dengan menyemprot ke kiri. Waktu 2 menit!]");
+        S("", "[Kamu bisa menggunakan APAB sebagai perisai! Semangat berjuang!]");
         done(12);
 
-        set("scene_stage1-4", "raka", "dewi");
+        set("scene_stage1-4", "raka_pemadam", "dewi");
         S("", "Setelah pertarungan panjang, kobaran api raksasa itu perlahan padam. Hujan abu berhenti.");
-        S("dewi", "Kamu berhasil, Raka! Semua titik api padam!");
-        S("raka", "Kita yang berhasil, Komandan. Semua orang bekerja sama.");
-        set("scene_stage1-4", "raka", "sari");
-        S("", "Warga yang mengungsi kembali ke rumah masing-masing. Bu Sari menangis lega.");
-        S("sari", "Terima kasih, Nak. Warung dan rumah kami selamat.");
-        set("scene_stage1-4", "raka", "haryo");
-        S("haryo", "Mewakili seluruh warga, saya mengucapkan terima kasih untuk semua relawan.");
-        S("raka", "Semoga ini jadi pelajaran. Api besar selalu berawal dari api kecil. Kita semua harus waspada.");
+        S("dewi", "Pak Bupati!");
+        S("", "Petugas medis membawa Pak Bupati ke mobil ambulan.");
+        S("dewi", "Kau... Kau berhasil memadamkan api nya...");
+        S("raka_pemadam", "Ya... Aku tak menyangka juga...");
+        S("dewi", "Apakah kau baik-baik saja? Ada petugas medis yang bisa mengecek kesehatan mu sekarang juga.");
+        S("raka_pemadam", "Terima kasih... Aku mengapresiasi bantuan medis.");
+        S("dewi", "Tidak, saya yang sepatutnya untuk berterima kasih. Kau menyelamatkan desa dari kebakaran.");
+        S("", "Raka melihat sekitar. Semua nya merasa bahagia dan menyoraki Raka.");
+        S("dewi", "Lain kali, kau tidak boleh bertindak sendirian. Kau hampir kehilangan nyawa sendiri, dan kau masih muda untuk mati.");
+        S("raka_pemadam", "Maaf...");
+        S("dewi", "Sudahlah, setidaknya kau masih bisa berdiri dengan dua kaki dan bernapas. Nikmatilah suasana yang sudah damai ini.");
         S("", "Semua selamat dan bahagia. Desa kembali damai, hutan mulai menghijau lagi.");
         S("", "Dari satu puntung rokok hingga kobaran hutan, kita semua bisa mencegahnya. - TAMAT (Good Ending) -");
         done(13);
 
-        set("scene_stage4-1", "raka", "-");
+        set("scene_stage4-1", "raka_pemadam", "-");
         S("", "Api raksasa terlalu kuat. Kobaran meluas ke desa, hutan, dan ladang.");
-        S("raka", "Tidak... aku... belum selesai...");
-        S("", "Raka tumbang di tengah asap. Desa terbakar. Para relawan terpaksa mundur.");
+        S("raka_pemadam", "Tidak... aku... belum selesai...");
+        S("", "Raka tumbang di tengah asap bersama Pak Bupati. Desa terbakar. Para relawan terpaksa mundur.");
         S("", "Abu menutup langit. Satu per satu rumah hilang ditelan api.");
-        S("raka", "Seandainya semua orang menjaga api kecil sejak awal...");
+        S("raka_pemadam", "Seandainya semua orang menjaga api kecil sejak awal...");
         S("", "- TAMAT (Bad Ending) - Kamu bisa mengulang Stage 5 untuk mendapatkan Good Ending.");
         done(14);
     }
@@ -1350,11 +1369,11 @@ public class AsapDanArang extends JPanel implements java.awt.event.ActionListene
 
     static void buildOutsideS3Walls() {
         ArrayList<int[]> w = new ArrayList<int[]>();
-        int[][] base = {{203, 112, 34, 486}, {1115, 112, 34, 486}, {204, 76, 927, 58}, {204, 526, 345, 74}, {735, 526, 396, 74},
+        int[][] base = {{203, 112, 34, 486}, {1115, 112, 34, 486}, {204, 76, 927, 58}, {204, 502, 365, 98}, {735, 502, 396, 98},
                         {839, 157, 123, 74}, {955, 157, 50, 51}, {1033, 190, 58, 55}, {804, 194, 35, 37}, {865, 286, 45, 35}, 
                         {902, 462, 73, 33}, {1023, 314, 45, 41}, {1074, 327, 35, 53}, {1009, 413, 73, 67}, {1085, 413, 35, 48},
                         {249, 155, 40, 79}, {303, 155, 85, 66}, {402, 170, 113, 44}, {306, 277, 71, 44}, {324, 354, 140, 77},
-                        {267, 436, 22, 44}, {550, 170, 38, 36}, {599, 157, 38, 36}, {239, 304, 68, 80}, {538, 603, 201, 50}};
+                        {267, 436, 22, 44}, {550, 170, 38, 36}, {599, 157, 38, 36}, {229, 284, 68, 80}, {538, 603, 201, 50}};
         for (int i = 0; i < base.length; i++) w.add(base[i]);
         S3_WALLS_1 = w.toArray(new int[0][]);
     }
@@ -1428,7 +1447,7 @@ public class AsapDanArang extends JPanel implements java.awt.event.ActionListene
         else if (!s3_restArea) {
             if (jp[KeyEvent.VK_E])
                 if (nearPt(980.95, 241.85, 33.75, 33.75)) toRestAreaS3();
-                else if (!s3_tegur && nearPt(272.05, 389.25, 41, 41)) {
+                else if (!s3_tegur && nearPt(262.05, 369.25, 41, 41)) {
                     say("Bapaknya terlalu keras kepala, terpaksa aku harus tinggalkan dia. Aku sudah mulai kelelahan.", 4); 
                     s3_tegur = true; 
                 }
@@ -1970,23 +1989,7 @@ public class AsapDanArang extends JPanel implements java.awt.event.ActionListene
         BufferedImage im = img("chars/char_" + key);
         if (im != null) t.drawImage(im, 0, 0, PW, PH, null);
         else {
-            Color c = charColor(key);
-            t.setColor(c.darker());
-            t.fillRoundRect(PW / 2 - 130, PH / 2 - 20, 260, PH / 2 + 20, 70, 70);
-            t.setColor(c);
-            t.fillRoundRect(PW / 2 - 115, PH / 2 - 5, 230, PH / 2 + 5, 60, 60);
-            t.setColor(new Color(240, 200, 160));
-            t.fillOval(PW / 2 - 70, 60, 140, 160);
-            t.setColor(c.darker().darker());
-            t.fillArc(PW / 2 - 76, 48, 152, 110, 0, 180);
-            t.setColor(Color.BLACK);
-            t.fillOval(PW / 2 - 32, 128, 14, 20);
-            t.fillOval(PW / 2 + 18, 128, 14, 20);
-            t.drawArc(PW / 2 - 22, 156, 44, 24, 200, 140);
-            t.setColor(Color.WHITE);
-            t.setFont(fnt(22, true));
-            String n = charName(key);
-            t.drawString(n, PW / 2 - t.getFontMetrics().stringWidth(n) / 2, PH / 2 + 80);
+            System.err.println("Cannot find asset for " + key + "!");
         }
         if (!active) {
             t.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_ATOP, 0.62f));
@@ -2228,13 +2231,13 @@ public class AsapDanArang extends JPanel implements java.awt.event.ActionListene
         // char warga
         double bob = Math.sin(globalT * 12) * 8;
         if(!s3_restArea) 
-            if (!s3_fire) sprite(g, "chars/char_warga", 239, 304, PS + 32, PS + 62);
-            else sprite(g, "chars/char_warga", 239, 304 - bob, PS + 32, PS + 62 + bob);
+            if (!s3_fire) sprite(g, "chars/char_warga_rokok", 229, 284, PS + 62, PS + 82);
+            else sprite(g, "chars/char_warga_panik", 229, 284 - bob, PS + 62, PS + 82 + bob);
 
         drawPlayerTD(g);
         if (!s3_ambil_barang && !s3_fire && s3_restArea) hud(g, "Ambil barangmu di loker tengah (Tekan E untuk ambil)");
         else if (s3_ambil_barang && !s3_fire && s3_restArea) hud(g, "Keluar lewat pintu (Tekan E jika sudah mendekati pintu keluar)");
-        else if (s3_ambil_barang && !s3_fire && !s3_restArea) hud(g, !s3_tegur ? "Tegur bapak itu! (Tekan E untuk menegur bapak)" : "Tinggalkan bapak itu dan pulang lewat gerbang");
+        else if (s3_ambil_barang && !s3_fire && !s3_restArea) hud(g, !s3_tegur ? "Tegur bapak itu! (Tekan E untuk menegur bapak secara empat mata(saling berhadapan))" : "Tinggalkan bapak itu dan pulang lewat gerbang");
         else if (s3_fire) hud(g, s3Has ? "Keluar dan Padamkan Api! (Tekan E untuk padamkan api)" : "Cari APAR di Rest Area! (E untuk ambil)");
         else if (!s3_fire && s3Has) hud(g, "Api telah dipadamkan!");
     }
@@ -2272,7 +2275,10 @@ public class AsapDanArang extends JPanel implements java.awt.event.ActionListene
         // boss
         double bob = Math.sin(globalT * 3) * 8;
         BufferedImage bi = img("boss/pf_boss" + stage);
-        if (bi != null) sprite(g, "boss/pf_boss" + stage, (int) bossX - 150, (int) (GY - 560 + bob), 800, 800);
+        if (bi != null) {
+            if (stage == 4) sprite(g, "boss/pf_boss" + stage, (int) bossX - 210, (int) (GY - 390 + bob), 480, 440);
+            else sprite(g, "boss/pf_boss" + stage, (int) bossX - 150, (int) (GY - 560 + bob), 800, 800);
+        }
         else {
             double sc = stage == 5 ? 1.15 : 1.0;
             flame(g, bossX, GY + 10 + bob, 360 * sc);
@@ -2325,9 +2331,9 @@ public class AsapDanArang extends JPanel implements java.awt.event.ActionListene
         // player
         boolean blink = pInv > 0 && ((int) (globalT * 20)) % 2 == 0;
         if (!blink) {
-            BufferedImage imPlayer = img("chars/Raka/raka_" + player_direction + "_frame_" + player_spriteNum);
+            BufferedImage imPlayer = img("chars/Raka_Pemadam/raka_frame_" + player_spriteNum);
             if (imPlayer != null) {
-                g.drawImage(imPlayer,(int)ppx - 22, (int)ppy - 140, 94, 150, null);
+                g.drawImage(imPlayer,(int)ppx - 22, (int)ppy - 160, 94, 190, null);
             }
             else {
                 System.err.println("Cannot find asset for Platf Raka!");
