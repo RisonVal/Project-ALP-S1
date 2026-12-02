@@ -14,86 +14,6 @@ import java.util.Random;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/*
- * =====================================================================================
- *  ASAP DAN ARANG  -  satu file, satu class (Java 8+, Swing, tanpa library luar)
- * =====================================================================================
- *  Compile : javac -encoding UTF-8 AsapDanArang.java
- *  Run     : java AsapDanArang        (jalankan dari folder yang berisi folder "assets")
- *
- *  Catatan: nama class Java tidak boleh mengandung spasi, jadi "Asap dan Arang" ditulis
- *  AsapDanArang (judul di jendela & menu tetap "Asap dan Arang").
- *
- *  GAYA PEMROGRAMAN: structured programming. Semua data adalah variabel/array static,
- *  semua logika adalah method static, tanpa class buatan sendiri. Satu-satunya "unsur OOP"
- *  adalah `extends JPanel implements ...` yang WAJIB agar Swing bisa menggambar & menerima
- *  input. Satu-satunya fitur non-dasar yang dipakai selain itu: lambda (di main) dan
- *  `switch` pada String/int. Pola "immediate mode UI": tombol digambar & didaftarkan ke
- *  array registry tiap frame (lihat button()), lalu mousePressed mencocokkan klik ke array itu.
- *
- *  KONTROL
- *    Menu      : mouse                 VN        : klik kiri / SPASI = lanjut
- *    Top-down  : WASD/Panah gerak, E = ambil/pakai/interaksi, SPASI = skill check (Stage 1)
- *    Platformer: A/D gerak, W/SPASI lompat, tahan klik kiri atau J = semprot ke arah mouse,
- *                E = pegang/lepas APAB (Stage 5)
- *    ESC saat bermain = keluar stage ke pemilihan stage (progres stage itu tidak disimpan)
- *
- * =====================================================================================
- *  A. CARA MENGGANTI VISUAL (semua PNG opsional; kalau tidak ada, dipakai placeholder)
- * =====================================================================================
- *  Semua gambar dimuat lewat img(nama) dari  assets/images/<nama>.png  (cache otomatis).
- *  Taruh file PNG (boleh transparan) dengan NAMA persis seperti di bawah, game otomatis
- *  memakainya. Tidak perlu mengubah kode.
- *
- *  1) Karakter Visual Novel (potret)  -> assets/images/char_<key>.png
- *     key: raka, sari, joko, ani, dewi, haryo, warga     (ukuran disarankan 360x540, PNG transparan)
- *     Ingin menambah karakter baru? (a) pakai key baru di dialog, mis. "budi",
- *     (b) tambahkan nama tampilan di charName(), (c) tambahkan warna placeholder di charColor(),
- *     (d) simpan char_budi.png.
- *  2) Foto/frame latar Visual Novel   -> assets/images/bg_<nama>.png   (1280x720)
- *     nama: jalan, padang, rumah, dapur, kantor, luarkantor, balai, desa, hutanapi, posko, gelap, menu
- *     Nama latar dipilih di method initScenes() lewat set("nama", kiri, kanan).
- *  3) Model 2D Top-Down (Stage 1-3)   -> td_player, td_npc, td_apar, td_bucket, td_well, td_crate
- *     (player ~32x36, NPC ~32x36, apar ~24x36, dst. Ukuran digambar dari konstanta di method draw*.)
- *  4) Model 2D Platformer (Stage 4-5) -> pf_player (60x110), pf_boss4, pf_boss5 (300x360), pf_apab (50x95)
- *  5) Teks dialog: semuanya ada di initScenes(). Satu baris dialog =
- *        S("key_pembicara", "teks dialog");        // key "" = narasi
- *        Sx("raka", "teks", "sfx_fire");            // sama + efek suara saat baris muncul
- *     set("latar", "key_kiri", "key_kanan") mengubah latar/karakter untuk baris-baris SETELAHNYA
- *     (pakai "-" jika tidak ada karakter). Pembicara yang sama dengan karakter kiri/kanan akan
- *     "pop out" (warna asli, sedikit membesar); yang lain mundur & digelapkan (lihat drawVN()).
- *     Scene id = (stage-1)*3 + jenis (0 intro, 1 good ending, 2 bad ending/game over).
- *
- * =====================================================================================
- *  B. CARA MENAMBAH SUARA  (format .wav PCM, folder assets/audio/<nama>.wav)
- * =====================================================================================
- *  Musik (loop)  : bgm_menu, bgm_vn, bgm_vn_sad, bgm_stage1 ... bgm_stage5
- *                  (dipilih di playBgm(); scene -> sceneBgm(); gameplay -> beginGameplay())
- *  SFX UI        : sfx_click (tombol), sfx_dialog (bunyi ketik tiap huruf dialog)
- *  SFX player    : sfx_pickup, sfx_step (dipanggil saat berjalan), sfx_jump, sfx_hit, sfx_spray
- *  SFX lingkungan: sfx_fire, sfx_water, sfx_explosion, sfx_alarm, sfx_warning, sfx_erupt
- *  SFX skill chk : sfx_great, sfx_good, sfx_fail
- *  SFX hasil     : sfx_win, sfx_gameover
- *  SFX VN        : bgm_vn per scene + parameter sfx di Sx(...) (nama bebas, mis. "sfx_alarm")
- *  Cara pakai    : cukup taruh file. Memanggil bunyi di kode: playSfx("nama") ; musik: playBgm("nama").
- *  Jika file tidak ada: sfx_click/dialog/pickup/great/good/fail/win/gameover/explosion/water/hit
- *  memakai bunyi "beep" sintetis otomatis, lainnya senyap. Volume diatur slider di Settings
- *  (master x sfx, master x bgm) lewat applyVolumes().
- *
- * =====================================================================================
- *  C. PENGATURAN MEKANISME (konstanta di bagian "KONFIGURASI" di bawah)
- * =====================================================================================
- *  Stage 1: S1_TIME_LIMIT (batas waktu), QTE_GAP_MIN/MAX (jeda muncul skill check),
- *   BUCKET_SPEED (kecepatan ember naik, m/detik), NEEDLE_SPEED (kecepatan jarum, bagian-bar/detik),
- *   NEEDLE_W (besar jarum, bagian-bar), ZONE_GOOD_W / ZONE_GREAT_W (lebar area Baik/Sangat Baik),
- *   GAIN_GREAT / GAIN_GOOD (skor meter), FAIL_PAUSE (jeda tali saat Gagal), FIRE_STAGES (tahap api),
- *   WELL_DEPTH (kedalaman sumur).
- *  Stage 2: S2_TIME_LIMIT (batas waktu), S2_LAST_CHANCE_TIME (sisa waktu setelah salah pakai kain kering).
- *  Stage 3: S3_TIME_LIMIT, jumlah NPC di initS3().
- *  Stage 4/5: array P_* (HP boss, HP player, kecepatan peluru, lama warning, dsb).
- *  Durasi stage = VN intro + gameplay + VN ending. Untuk memperpanjang, tambah baris S(...) di
- *  initScenes() atau naikkan time limit; lihat catatan di bawah initScenes().
- */
 public class AsapDanArang extends JPanel implements java.awt.event.ActionListener, KeyListener, MouseListener, MouseMotionListener {
 
     // ============================== KONFIGURASI ==============================
@@ -194,7 +114,7 @@ public class AsapDanArang extends JPanel implements java.awt.event.ActionListene
     static int vnIdx, vnScene, vnLastShown;
     static double vnChars;
 
-    // ============================== TOP-DOWN ============================== TODO
+    // ============================== TOP-DOWN ============================== 
     static final int PS = 26;
     static double px, py;
     static int[][] walls = new int[0][];
@@ -741,7 +661,7 @@ public class AsapDanArang extends JPanel implements java.awt.event.ActionListene
         S("raka", "Kain kering justru ikut terbakar. Lain kali aku harus lebih teliti.");
         done(5);
 
-        // ---------------- STAGE 3 ---------------- TODO change ts
+        // ---------------- STAGE 3 ---------------- 
         set("scene_stage1-3", "raka", "-");
         S("", "Keesokan harinya. Raka akhirnya selesai bekerja.");
         S("raka", "Akhirnya, pekerjaanku sudah selesai.");
@@ -1357,7 +1277,7 @@ public class AsapDanArang extends JPanel implements java.awt.event.ActionListene
         if (timeLeft <= 0) startEnd(false, "Waktu habis! Api merambat ke seluruh rumah.", "sfx_explosion");
     }
 
-    // ---------------- STAGE 3 ---------------- TODO
+    // ---------------- STAGE 3 ---------------- 
     static void buildRestAreaS3Walls() {
         ArrayList<int[]> w = new ArrayList<int[]>();
         int[][] base = {{308, 108, 715, 114}, {308, 108, 34, 528}, {981, 108, 42, 528}, {308, 532, 582, 105}, {353, 425, 67, 133},
@@ -2079,7 +1999,7 @@ public class AsapDanArang extends JPanel implements java.awt.event.ActionListene
         }
     }
 
-    static void drawPlayerTD(Graphics2D g) { // TODO
+    static void drawPlayerTD(Graphics2D g) {
         BufferedImage im = img("chars/Raka/raka_" + player_direction + "_frame_" + player_spriteNum);
         if (im != null) {
             if (stage == 3)
@@ -2202,15 +2122,11 @@ public class AsapDanArang extends JPanel implements java.awt.event.ActionListene
         }
     }
 
-    static void drawS3(Graphics2D g) { // TODO
+    static void drawS3(Graphics2D g) {
         BufferedImage im;
         if (s3_restArea) im = img("stages/bg_stage1-3");
         else im = img("stages/bg_stage-3");
         g.drawImage(im, 0, 0, W, H, null);
-
-        // wall (untuk developing)
-        // g.setColor(new Color(0, 0, 0, 128));
-        // for (int i = 0; i < walls.length; i++) g.fillRect(walls[i][0], walls[i][1], walls[i][2], walls[i][3]);
 
         // api luar
         if (!s3_restArea && s3_fire) {
@@ -2241,7 +2157,7 @@ public class AsapDanArang extends JPanel implements java.awt.event.ActionListene
     }
 
     // ---------------- PLATFORMER DRAW ----------------
-    static void drawPlat(Graphics2D g) { // TODO input miniboss asset
+    static void drawPlat(Graphics2D g) {
         BufferedImage im = img("stages/bg_stage-4");
         g.drawImage(im, 0, 0, W, H, null);
 
@@ -2352,7 +2268,6 @@ public class AsapDanArang extends JPanel implements java.awt.event.ActionListene
             g.setColor(new Color(170, 215, 255, 220));
             g.fillOval((int) wb[i][0] + 20, (int) wb[i][1], 8, 8);
         }
-        // g.translate(camX - sx, -sy);
         // HUD
         hud(g, stage == 4 ? "Padamkan api raksasa!" : "Dorong APAB, semprot boss. Dinding api: semprot ke kiri!");
         int bwid = 700, bxp = (W - bwid) / 2;
