@@ -1394,9 +1394,6 @@ public class AsapDanArang extends JPanel implements java.awt.event.ActionListene
         aparY = 186;
         s3Has = false;
         timeLeft = S3_TIME_LIMIT;
-        // say("Cari APAR! Api di luar kantor makin besar.", 5);
-        // playSfx("sfx_fire");
-        // playSfx("sfx_alarm");
     }
 
     static void toRestAreaS3() {
@@ -1423,7 +1420,6 @@ public class AsapDanArang extends JPanel implements java.awt.event.ActionListene
         stageTime += dt;
         if (s3_restArea) moveTD(dt, 200);
         else moveTD(dt, 150);
-        // if (!s3Has && py > 540) py = 540;
         if (jp[KeyEvent.VK_E] && s3_restArea && !s3Has && nearPt(aparX + 33, aparY + 84, 47, 51)) {
             if (s3_fire) {
                 s3Has = true;
@@ -1919,6 +1915,8 @@ public class AsapDanArang extends JPanel implements java.awt.event.ActionListene
             g.setFont(fnt(16, false));
             g.setColor(open ? new Color(255, 220, 170) : Color.GRAY);
             wrap(g, nm[i], x + 16, y + 90, w - 32, 22);
+            
+            // Membuka/mengunci stage sesuai save file
             if (open) {
                 textC(g, "Skor: " + highScore[i + 1], x + w / 2, y + 190, 20, false, Color.WHITE);
                 textC(g, "Tercepat: " + (bestTime[i + 1] > 0 ? fmt(bestTime[i + 1]) : "-"), x + w / 2, y + 220, 20, false, Color.WHITE);
@@ -2238,7 +2236,7 @@ public class AsapDanArang extends JPanel implements java.awt.event.ActionListene
         if (!s3_ambil_barang && !s3_fire && s3_restArea) hud(g, "Ambil barangmu di loker tengah (Tekan E untuk ambil)");
         else if (s3_ambil_barang && !s3_fire && s3_restArea) hud(g, "Keluar lewat pintu (Tekan E jika sudah mendekati pintu keluar)");
         else if (s3_ambil_barang && !s3_fire && !s3_restArea) hud(g, !s3_tegur ? "Tegur bapak itu! (Tekan E untuk menegur bapak secara empat mata(saling berhadapan))" : "Tinggalkan bapak itu dan pulang lewat gerbang");
-        else if (s3_fire) hud(g, s3Has ? "Keluar dan Padamkan Api! (Tekan E untuk padamkan api)" : "Cari APAR di Rest Area! (E untuk ambil)");
+        else if (s3_fire) hud(g, s3Has ? "Keluar dan Padamkan Api! (Tekan E untuk padamkan api)" : "Cari APAR di Rest Area (Bangunan di kiri atas map)! (E untuk ambil)");
         else if (!s3_fire && s3Has) hud(g, "Api telah dipadamkan!");
     }
 
